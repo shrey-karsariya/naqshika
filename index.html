@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NAQSHIKA | Hand-Embroidered Ethnic & Fusion Apparel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#A0522D',
+                        secondary: '#D2B48C',
+                        accent: '#8B4513',
+                        neutral: '#F5F5F5',
+                        dark: '#3C3633'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap');
+        
+        /* Custom styles for enhanced UI */
+        .hero-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d2b48c' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .product-card:hover .product-actions {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .embroidery-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='20' height='20' viewBox='0 0 20 20' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23a0522d' fill-opacity='0.05' fill-rule='evenodd'%3E%3Ccircle cx='3' cy='3' r='3'/%3E%3Ccircle cx='13' cy='13' r='3'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .custom-embroidery-step {
+            transition: all 0.3s ease;
+        }
+        
+        .custom-embroidery-step.active {
+            border-color: #A0522D;
+            background-color: rgba(210, 180, 140, 0.1);
+        }
+        
+        /* Animation for loading */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .animate-fadeIn {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .mobile-menu {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .mobile-menu.open {
+                transform: translateX(0);
+            }
+        }
+    </style>
+</head>
+<body class="font-sans text-dark bg-neutral">
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between py-4">
+                <!-- Logo -->
+                <a href="#" class="text-2xl font-serif font-bold text-primary">NAQSHIKA</a>
+                
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="hover:text-primary transition">Home</a>
+                    <div class="group relative">
+                        <a href="#" class="hover:text-primary transition flex items-center">Shop <i class="fas fa-chevron-down ml-1 text-xs"></i></a>
+                        <div class="absolute hidden group-hover:block bg-white shadow-lg rounded-md p-4 w-48 mt-2">
+                            <a href="#" class="block py-2 hover:text-primary">Kurtas/Kurtis</a>
+                            <a href="#" class="block py-2 hover:text-primary">Blouses</a>
+                            <a href="#" class="block py-2 hover:text-primary">Sarees</a>
+                            <a href="#" class="block py-2 hover:text-primary">Mens Kurtas</a>
+                            <a href="#" class="block py-2 hover:text-primary">Accessories</a>
+                        </div>
+                    </div>
+                    <a href="#" class="hover:text-primary transition">Custom Embroidery</a>
+                    <a href="#" class="hover:text-primary transition">New Arrivals</a>
+                    <a href="#" class="hover:text-primary transition">Bestsellers</a>
+                    <a href="#" class="hover:text-primary transition">About</a>
+                </nav>
+                
+                <!-- Right side icons -->
+                <div class="flex items-center space-x-6">
+                    <button class="relative">
+                        <i class="fas fa-search text-xl"></i>
+                    </button>
+                    <button class="relative">
+                        <i class="fas fa-user text-xl"></i>
+                    </button>
+                    <button class="relative">
+                        <i class="fas fa-heart text-xl"></i>
+                    </button>
+                    <button class="relative">
+                        <i class="fas fa-shopping-bag text-xl"></i>
+                        <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                    </button>
+                    
+                    <!-- Mobile menu button -->
+                    <button class="md:hidden">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu (Hidden by default) -->
+    <div class="mobile-menu fixed inset-y-0 left-0 w-64 bg-white shadow-lg z-50 p-6 md:hidden">
+        <div class="flex justify-between items-center mb-8">
+            <span class="text-xl font-serif font-bold text-primary">NAQSHIKA</span>
+            <button class="close-menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <nav class="space-y-6">
+            <a href="#" class="block py-2 font-medium">Home</a>
+            <div>
+                <a href="#" class="block py-2 font-medium">Shop</a>
+                <div class="pl-4 mt-2 space-y-2">
+                    <a href="#" class="block py-1">Kurtas/Kurtis</a>
+                    <a href="#" class="block py-1">Blouses</a>
+                    <a href="#" class="block py-1">Sarees</a>
+                    <a href="#" class="block py-1">Mens Kurtas</a>
+                    <a href="#" class="block py-1">Accessories</a>
+                </div>
+            </div>
+            <a href="#" class="block py-2 font-medium">Custom Embroidery</a>
+            <a href="#" class="block py-2 font-medium">New Arrivals</a>
+            <a href="#" class="block py-2 font-medium">Bestsellers</a>
+            <a href="#" class="block py-2 font-medium">About</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-pattern relative py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0">
+                    <h1 class="text-4xl md:text-5xl font-serif font-bold text-dark mb-6">Hand-embroidered pieces, crafted in small batches</h1>
+                    <p class="text-lg text-gray-700 mb-8">Discover couture-level detailing—now made for everyday wear. Ethically crafted with heritage techniques.</p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#" class="bg-primary text-white px-8 py-3 rounded-full font-medium hover:bg-accent transition">Shop Now</a>
+                        <a href="#" class="border border-primary text-primary px-8 py-3 rounded-full font-medium hover:bg-primary hover:text-white transition">Custom Orders</a>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="relative">
+                        <div class="bg-white p-2 shadow-lg rounded-lg transform rotate-2">
+                            <div class="bg-gray-200 h-80 rounded overflow-hidden">
+                                <!-- Placeholder for hero image -->
+                                <div class="w-full h-full flex items-center justify-center bg-secondary">
+                                    <span class="text-white text-lg">Embroidered Apparel Image</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-4 -left-4 bg-white p-2 shadow-lg rounded-lg transform -rotate-2">
+                            <div class="bg-gray-300 h-40 w-40 rounded overflow-hidden">
+                                <!-- Placeholder for secondary image -->
+                                <div class="w-full h-full flex items-center justify-center bg-primary">
+                                    <span class="text-white text-sm">Detail Shot</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12">Explore Our Collections</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <a href="#" class="group">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full h-full bg-gray-200 flex items-center justify-center">
+                            <span class="text-gray-600">Kurtas</span>
+                        </div>
+                    </div>
+                    <p class="text-center font-medium">Kurtas & Kurtis</p>
+                </a>
+                <a href="#" class="group">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full h-full bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600">Sarees</span>
+                        </div>
+                    </div>
+                    <p class="text-center font-medium">Sarees & Dupattas</p>
+                </a>
+                <a href="#" class="group">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full h-full bg-gray-400 flex items-center justify-center">
+                            <span class="text-gray-600">Menswear</span>
+                        </div>
+                    </div>
+                    <p class="text-center font-medium">Mens Collection</p>
+                </a>
+                <a href="#" class="group">
+                    <div class="relative overflow-hidden rounded-lg aspect-square mb-3">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <div class="w-full h-full bg-gray-500 flex items-center justify-center">
+                            <span class="text-white">Accessories</span>
+                        </div>
+                    </div>
+                    <p class="text-center font-medium">Accessories</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Embroidery Section -->
+    <section class="py-16 embroidery-pattern">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-serif font-bold mb-4">Create Your Custom Embroidered Piece</h2>
+                <p class="text-lg text-gray-700 max-w-2xl mx-auto">Personalize your apparel with our artisan embroidery service. Choose from our curated thread palette and placement options.</p>
+            </div>
+            
+            <div class="bg-white rounded-lg shadow-lg p-6 max-w-4xl mx-auto">
+                <div class="flex overflow-x-auto space-x-4 pb-4 mb-6 -mx-2 px-2">
+                    <div class="custom-embroidery-step active flex-shrink-0 border-2 rounded-lg p-4 text-center w-40">
+                        <div class="w-12 h-12 bg-secondary rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-primary font-bold">1</span>
+                        </div>
+                        <p class="font-medium">Choose Base</p>
+                    </div>
+                    <div class="custom-embroidery-step flex-shrink-0 border-2 border-gray-200 rounded-lg p-4 text-center w-40">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-gray-500 font-bold">2</span>
+                        </div>
+                        <p class="font-medium">Upload Design</p>
+                    </div>
+                    <div class="custom-embroidery-step flex-shrink-0 border-2 border-gray-200 rounded-lg p-4 text-center w-40">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-gray-500 font-bold">3</span>
+                        </div>
+                        <p class="font-medium">Select Placement</p>
+                    </div>
+                    <div class="custom-embroidery-step flex-shrink-0 border-2 border-gray-200 rounded-lg p-4 text-center w-40">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-gray-500 font-bold">4</span>
+                        </div>
+                        <p class="font-medium">Thread Colors</p>
+                    </div>
+                    <div class="custom-embroidery-step flex-shrink-0 border-2 border-gray-200 rounded-lg p-4 text-center w-40">
+                        <div class="w-12 h-12 bg-gray-200 rounded-full flex items-center justify-center mx-auto mb-2">
+                            <span class="text-gray-500 font-bold">5</span>
+                        </div>
+                        <p class="font-medium">Preview & Order</p>
+                    </div>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-xl font-serif font-bold mb-4">Select Base Garment</h3>
+                        <div class="space-y-4">
+                            <div class="border rounded-lg p-4 cursor-pointer hover:border-primary">
+                                <p class="font-medium">Women's Kurta</p>
+                                <p class="text-gray-600 text-sm">Starting at ₹2,499</p>
+                            </div>
+                            <div class="border rounded-lg p-4 cursor-pointer hover:border-primary">
+                                <p class="font-medium">Men's Kurta</p>
+                                <p class="text-gray-600 text-sm">Starting at ₹2,999</p>
+                            </div>
+                            <div class="border rounded-lg p-4 cursor-pointer hover:border-primary">
+                                <p class="font-medium">Blouse</p>
+                                <p class="text-gray-600 text-sm">Starting at ₹1,899</p>
+                            </div>
+                            <div class="border rounded-lg p-4 cursor-pointer hover:border-primary">
+                                <p class="font-medium">Dupatta</p>
+                                <p class="text-gray-600 text-sm">Starting at ₹1,499</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <div class="bg-gray-100 rounded-lg p-4 w-full h-64 flex items-center justify-center">
+                            <p class="text-gray-500">Garment preview will appear here</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <button class="bg-primary text-white px-6 py-2 rounded-full font-medium">Start Customizing</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-3xl font-serif font-bold">New Arrivals</h2>
+                <a href="#" class="text-primary font-medium flex items-center">
+                    View All <i class="fas fa-arrow-right ml-2 text-sm"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <!-- Product Card 1 -->
+                <div class="product-card group">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <div class="aspect-square bg-gray-200 flex items-center justify-center">
+                            <span class="text-gray-600">Product Image</span>
+                        </div>
+                        <div class="product-actions absolute bottom-0 left-0 right-0 bg-white/90 p-3 flex justify-center space-x-2 opacity-0 transform translate-y-full group-hover:translate-y-0 transition-all">
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium">Zari Embroidered Kurta</p>
+                        <p class="text-primary font-serif">₹3,499</p>
+                    </div>
+                </div>
+                
+                <!-- Product Card 2 -->
+                <div class="product-card group">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <div class="aspect-square bg-gray-300 flex items-center justify-center">
+                            <span class="text-gray-600">Product Image</span>
+                        </div>
+                        <div class="product-actions absolute bottom-0 left-0 right-0 bg-white/90 p-3 flex justify-center space-x-2 opacity-0 transform translate-y-full group-hover:translate-y-0 transition-all">
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium">Chikankari Anarkali</p>
+                        <p class="text-primary font-serif">₹2,899</p>
+                    </div>
+                </div>
+                
+                <!-- Product Card 3 -->
+                <div class="product-card group">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <div class="aspect-square bg-gray-400 flex items-center justify-center">
+                            <span class="text-white">Product Image</span>
+                        </div>
+                        <div class="product-actions absolute bottom-0 left-0 right-0 bg-white/90 p-3 flex justify-center space-x-2 opacity-0 transform translate-y-full group-hover:translate-y-0 transition-all">
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium">Banjara Patchwork Jacket</p>
+                        <p class="text-primary font-serif">₹4,200</p>
+                    </div>
+                </div>
+                
+                <!-- Product Card 4 -->
+                <div class="product-card group">
+                    <div class="relative overflow-hidden rounded-lg mb-3">
+                        <div class="aspect-square bg-gray-500 flex items-center justify-center">
+                            <span class="text-white">Product Image</span>
+                        </div>
+                        <div class="product-actions absolute bottom-0 left-0 right-0 bg-white/90 p-3 flex justify-center space-x-2 opacity-0 transform translate-y-full group-hover:translate-y-0 transition-all">
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-heart"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                            <button class="w-10 h-10 rounded-full bg-white shadow flex items-center justify-center">
+                                <i class="fas fa-shopping-bag"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="font-medium">Handwoven Silk Saree</p>
+                        <p class="text-primary font-serif">₹5,999</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif font-bold text-center mb-12">What Our Customers Say</h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <p class="font-medium">Priya S.</p>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The embroidery on my custom kurta was exquisite! Perfect for my sister's wedding. The fabric quality is superb and the fit was just right."</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <p class="font-medium">Rahul M.</p>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Ordered a monogrammed jacket as a gift. The customization process was smooth, and the recipient loved the personal touch. Will definitely order again!"</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-sm">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-gray-300 rounded-full mr-4"></div>
+                        <div>
+                            <p class="font-medium">Ananya P.</p>
+                            <div class="flex text-secondary">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The attention to detail in their phulkari work is remarkable. I appreciate that they work with artisan clusters and pay fair wages. Ethical fashion done right."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl mx-auto text-center">
+                <h2 class="text-3xl font-serif font-bold mb-4">Join Our Community</h2>
+                <p class="text-gray-600 mb-8">Subscribe to receive updates on new collections, exclusive offers, and embroidery inspiration.</p>
+                
+                <form class="flex flex-col sm:flex-row gap-4">
+                    <input type="email" placeholder="Your email address" class="flex-grow px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary">
+                    <button type="submit" class="bg-primary text-white px-6 py-3 rounded-lg font-medium">Subscribe</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-serif font-bold mb-4">NAQSHIKA</h3>
+                    <p class="text-gray-300 mb-4">Hand-embroidered apparel with heritage techniques, crafted for modern life.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-pinterest"></i></a>
+                        <a href="#" class="text-gray-300 hover:text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif font-medium mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">New Arrivals</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Bestsellers</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Kurtas & Kurtis</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Sarees & Dupattas</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Mens Collection</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif font-medium mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-300 hover:text-white">Track Order</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Shipping & Returns</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Size Guide</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Care & Repairs</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-serif font-medium mb-4">Contact</h4>
+                    <ul class="space-y-2">
+                        <li class="text-gray-300">+91 98765 43210</li>
+                        <li class="text-gray-300">hello@naqshika.com</li>
+                        <li class="text-gray-300">Mumbai, India</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm">© 2023 NAQSHIKA. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm">Shipping Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <a href="#" class="fixed bottom-6 right-6 w-14 h-14 bg-green-500 rounded-full flex items-center justify-center shadow-lg z-40">
+        <i class="fab fa-whatsapp text-white text-2xl"></i>
+    </a>
+
+    <script>
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuButton = document.querySelector('header button.md\\:hidden');
+            const closeButton = document.querySelector('.close-menu');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            
+            if (menuButton && mobileMenu) {
+                menuButton.addEventListener('click', function() {
+                    mobileMenu.classList.add('open');
+                });
+            }
+            
+            if (closeButton && mobileMenu) {
+                closeButton.addEventListener('click', function() {
+                    mobileMenu.classList.remove('open');
+                });
+            }
+            
+            // Custom embroidery steps interaction
+            const steps = document.querySelectorAll('.custom-embroidery-step');
+            steps.forEach(step => {
+                step.addEventListener('click', function() {
+                    steps.forEach(s => s.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
